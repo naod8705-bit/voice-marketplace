@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="signal-bar"><span class="dot live"></span><span>creator login</span></div>
+  <h1 style="font-size:28px; margin-bottom:22px;">Welcome back</h1>
+
+  <div class="card">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Your password">
+    </div>
+    <button class="btn-primary btn-block" id="submit-btn">Log in</button>
+    <div class="error-text" id="error"></div>
+  </div>
+
+  <p class="hint">New here? <a href="/register" style="color:var(--bid);">Create your link</a></p>
+</div>
+
+<script>
+  document.getElementById('submit-btn').addEventListener('click', async () => {
+    const errorEl = document.getElementById('error');
+    errorEl.textContent = '';
+    const body = {
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value
+    };
+    try {
+      const res = await fetch('/api/creators/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not log in');
+      localStorage.setItem('creator_token', data.token);
+      localStorage.setItem('creator_slug', data.creator.slug);
+      window.location.href = '/dashboard';
+    } catch (err) {
+      errorEl.textContent = err.message;
+    }
+  });
+</script>
+</body>
+</html>

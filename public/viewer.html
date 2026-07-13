@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay to be heard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="signal-bar">
+    <span class="dot" id="live-dot"></span>
+    <span id="live-label">checking status…</span>
+  </div>
+
+  <div class="card">
+    <div class="label" id="creator-slug">@creator</div>
+    <h1 id="creator-name" style="font-size:26px;">Loading…</h1>
+    <p class="hint" style="margin-top:10px;">Record a short voice message. The higher your bid, the sooner it gets heard — you're only charged if it's actually played.</p>
+  </div>
+
+  <div class="top-nav">
+    <div class="label" style="margin:0;">Your credits</div>
+    <div class="balance-pill" id="balance-pill">— credits</div>
+  </div>
+
+  <div class="card" id="recorder-card">
+    <div class="label">Record (max 15s)</div>
+    <div style="display:flex; align-items:center; gap:14px; margin: 10px 0 16px;">
+      <div class="waveform" id="waveform">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="mono" id="timer" style="color:var(--text-dim); font-size:13px;">0.0s</span>
+    </div>
+    <button class="btn-primary btn-block" id="record-btn">Hold to record</button>
+    <div id="preview-row" style="display:none; margin-top:14px;">
+      <audio id="preview-audio" controls style="width:100%;"></audio>
+      <button class="btn-ghost btn-sm" id="rerecord-btn" style="margin-top:10px;">Re-record</button>
+    </div>
+  </div>
+
+  <div class="card" id="submit-card" style="display:none;">
+    <div class="field">
+      <label for="viewer-name">Your name (shown to the creator)</label>
+      <input id="viewer-name" maxlength="30" placeholder="e.g. Naod">
+    </div>
+    <div class="field">
+      <label for="bid-amount">Your bid (current top priority: <span id="top-bid" class="mono">0</span> credits)</label>
+      <input id="bid-amount" type="number" min="1" step="1" placeholder="e.g. 50">
+    </div>
+    <button class="btn-bid btn-block" id="send-btn">Send voice message</button>
+    <div class="error-text" id="submit-error"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Add demo credits</div>
+    <p class="hint" style="margin-bottom:12px;">This is a test build — credits here are simulated, no real payment yet.</p>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-ghost btn-sm" data-add="100">+100</button>
+      <button class="btn-ghost btn-sm" data-add="500">+500</button>
+      <button class="btn-ghost btn-sm" data-add="1000">+1000</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Live queue</div>
+    <div id="queue-list"><div class="empty-state">No one in the queue yet — be the first.</div></div>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/wallet.js"></script>
+<script src="/js/recorder.js"></script>
+<script src="/js/viewer.js"></script>
+</body>
+</html>

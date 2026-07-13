@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="wrap wide">
+
+  <div class="signal-bar">
+    <span class="dot" id="live-dot"></span>
+    <span id="live-text">offline</span>
+    <span style="margin-left:auto;" class="mono" id="link-preview">platform.com/…</span>
+  </div>
+
+  <div class="card">
+    <div class="top-nav">
+      <h1 style="font-size:24px;" id="creator-name">Dashboard</h1>
+      <button class="btn-ghost btn-sm" id="copy-link">Copy link</button>
+    </div>
+    <div class="stat-grid" style="margin-top:16px;">
+      <div class="stat">
+        <div class="label">Earnings (credits)</div>
+        <div class="value" id="earnings-value">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">In queue</div>
+        <div class="value" id="queue-count">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="toggle-row">
+      <div>
+        <div style="font-weight:600;">Live</div>
+        <div class="hint">Show viewers you're on air</div>
+      </div>
+      <div class="switch" id="live-switch"></div>
+    </div>
+    <div class="toggle-row">
+      <div>
+        <div style="font-weight:600;">Auto-play mode</div>
+        <div class="hint">Automatically play the queue in priority order</div>
+      </div>
+      <div class="switch" id="auto-switch"></div>
+    </div>
+  </div>
+
+  <div class="card" id="now-playing-card" style="display:none;">
+    <div class="label">Now playing</div>
+    <div id="now-playing-name" style="font-weight:600; margin-bottom:8px;"></div>
+    <audio id="now-playing-audio" controls autoplay style="width:100%;"></audio>
+  </div>
+
+  <div class="card">
+    <div class="label">Voice queue</div>
+    <div id="queue-list"><div class="empty-state">No voice messages yet. Share your link while you're live.</div></div>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/creator/dashboard.js"></script>
+</body>
+</html>

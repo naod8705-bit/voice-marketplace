@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your creator link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="signal-bar"><span class="dot live"></span><span>creator sign-up</span></div>
+  <h1 style="font-size:28px; margin-bottom:6px;">Pay to be heard</h1>
+  <p class="hint" style="margin-bottom:22px;">Get your link, drop it in your live comments, and start earning when you actually listen.</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="display-name">Your name</label>
+      <input id="display-name" placeholder="e.g. Naod Live">
+    </div>
+    <div class="field">
+      <label for="slug">Your link — platform.com/<span id="slug-preview" class="mono">yourname</span></label>
+      <input id="slug" placeholder="yourname">
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="At least 8 characters">
+    </div>
+    <button class="btn-primary btn-block" id="submit-btn">Create my link</button>
+    <div class="error-text" id="error"></div>
+  </div>
+
+  <p class="hint">Already have a link? <a href="/login" style="color:var(--bid);">Log in</a></p>
+</div>
+
+<script>
+  const slugInput = document.getElementById('slug');
+  const preview = document.getElementById('slug-preview');
+  slugInput.addEventListener('input', () => {
+    slugInput.value = slugInput.value.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    preview.textContent = slugInput.value || 'yourname';
+  });
+
+  document.getElementById('submit-btn').addEventListener('click', async () => {
+    const errorEl = document.getElementById('error');
+    errorEl.textContent = '';
+    const body = {
+      displayName: document.getElementById('display-name').value.trim(),
+      slug: slugInput.value.trim(),
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value
+    };
+    try {
+      const res = await fetch('/api/creators/register', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not create your account');
+      localStorage.setItem('creator_token', data.token);
+      localStorage.setItem('creator_slug', data.creator.slug);
+      window.location.href = '/dashboard';
+    } catch (err) {
+      errorEl.textContent = err.message;
+    }
+  });
+</script>
+</body>
+</html>

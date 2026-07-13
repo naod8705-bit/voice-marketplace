@@ -1,0 +1,26 @@
+{
+  "name": "voice-attention-marketplace",
+  "version": "0.1.0",
+  "description": "Pay to be heard - a voice attention marketplace for livestream creators",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/migrate.js && node server.js",
+    "dev": "node server.js",
+    "migrate": "node src/migrate.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "pg": "^8.12.0",
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1"
+  }
+}
